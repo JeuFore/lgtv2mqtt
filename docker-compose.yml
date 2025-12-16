@@ -1,0 +1,14 @@
+services:
+  app:
+    image: registry.jeufore.com/lgtv2mqtt
+    environment:
+      - MQTT_URL=mqtt://broker:1883
+      - MQTT_USER=your_user
+      - MQTT_PASSWORD=your_password
+      - LGTV_URL=ws://192.168.1.100:3000
+      # Optional
+      - LGTV_KEY=existing_client_key
+      - LGTV_MAC=aa:bb:cc:dd:ee:ff
+      - MQTT_PREFIX=lgtv/
+      - LOG_LEVEL=info
+    restart: unless-stopped
